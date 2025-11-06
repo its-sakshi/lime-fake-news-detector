@@ -1,27 +1,42 @@
-# --- Python (backend) ---
+# ========================================
+# 🧠 Python / Flask backend ignores
+# ========================================
 venv/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-*.db
+*.log
 *.sqlite3
+instance/
+.env
+.DS_Store
 
-# --- Node / React / Next.js (frontend) ---
+# Large model folders (do not upload)
+backend/fake_news_model_transformer/
+backend/vectorizer_transformer/
+
+# Dataset files
+backend/data/*.csv
+
+# ========================================
+# ⚛️ Node / Next.js frontend ignores
+# ========================================
 frontend/node_modules/
 frontend/.next/
 frontend/out/
-frontend/dist/
-frontend/build/
+frontend/.env.local
+frontend/.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# --- Logs and environment files ---
-*.log
-.env
-.env.local
-.env.*.local
-
-# --- OS and editor junk ---
-.DS_Store
-Thumbs.db
+# ========================================
+# 💾 OS / IDE junk
+# ========================================
 .vscode/
 .idea/
+*.swp
+Thumbs.db
+ehthumbs.db
+Desktop.ini
