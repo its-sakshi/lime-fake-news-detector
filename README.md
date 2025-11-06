@@ -1,58 +1,125 @@
-    # LIME-based Fake News Detector (Toy Project)
+📰 Fake News Detection using Transformers (DistilBERT)
+🔍 Overview
 
-    ## What you get
-    - A **Flask backend** (`backend/`) with:
-      - `train_model.py` - toy training script (uses the small sample CSV provided).
-      - `app.py` - Flask API exposing `/predict`.
-      - `data/fake_or_real_news_small.csv` - small sample dataset (toy).
-      - `requirements.txt` - Python dependencies.
+This project is an AI-powered Fake News Detection System that uses a fine-tuned DistilBERT Transformer model to classify news articles as Real or Fake.
+It includes a Flask backend for API serving and a React frontend for interactive user testing.
 
-    - A **Next.js frontend** (`frontend/`) with a minimal UI to call the backend.
+🚀 Features
 
-    ## Quickstart (local)
-    1. Create a Python virtual environment and install backend deps:
-       ```bash
-       cd backend
-       python -m venv venv
-       source venv/bin/activate   # on Windows use `venv\Scripts\activate`
-       pip install -r requirements.txt
-       ```
+✅ Transformer-based classification using DistilBERT
+✅ Fine-tuned on Kaggle’s Fake & True News Dataset
+✅ REST API built with Flask
+✅ Modern React.js frontend
+✅ Visual confidence scores and predictions
+✅ Deployed-ready for local or cloud hosting
 
-    2. Train the model (small toy dataset):
-       ```bash
-       python train_model.py
-       ```
-       This will produce `fake_news_model.pkl` and `vectorizer.pkl` in `backend/`.
+🧠 Model Architecture
 
-    3. Run the Flask API:
-       ```bash
-       python app.py
-       ```
-       Backend will be available at `http://127.0.0.1:5000`.
+The model was fine-tuned from DistilBERT-base-uncased using the Kaggle dataset:
 
-    4. Start the frontend (in a separate terminal):
-       ```bash
-       cd frontend
-       npm install
-       npm run dev
-       ```
-       Open `http://localhost:3000`.
+Dataset: Fake and True News Dataset
 
-    ## Notes & next steps
-    - The included dataset is a small toy CSV for quick testing. To train on a full Kaggle dataset:
-      - Download a larger fake-news CSV from Kaggle (e.g. `https://www.kaggle.com/c/fake-news/data` or other public datasets).
-      - Replace `backend/data/fake_or_real_news_small.csv` with the full CSV and adjust `train_model.py` column names if needed.
-    - To improve accuracy, consider using transformer models (BERT) with the `transformers` library.
-    - LIME works with any black-box model; for large transformer models you can still use LIME but consider runtime.
+Task: Binary Classification (Fake = 0, Real = 1)
 
-    ## Files structure
-    [
-  "backend/train_model.py",
-  "backend/app.py",
-  "backend/requirements.txt",
-  "backend/data/fake_or_real_news_small.csv",
-  "frontend/package.json",
-  "frontend/pages/index.js"
-]
+Framework: 🤗 Hugging Face Transformers
 
-    -- End of README
+Optimizer: AdamW
+
+Epochs: 2
+
+Max sequence length: 128
+
+📂 Project Structure
+lime-fake-news-detector/
+│
+├── backend/
+│   ├── app.py                      # Flask API
+│   ├── train_transformer.py        # Model training script
+│   ├── requirements.txt            # Backend dependencies
+│   ├── data/
+│   │   ├── Fake.csv
+│   │   └── True.csv
+│   ├── fake_news_model_transformer/  # Trained model files
+│   └── vectorizer_transformer/       # Tokenizer files
+│
+├── frontend/
+│   ├── pages/
+│   │   └── index.js               # React main page
+│   ├── package.json
+│   └── package-lock.json
+│
+└── README.md
+
+⚙️ Setup Instructions
+🔧 Backend (Flask API)
+cd backend
+python -m venv venv
+venv\Scripts\activate        # On Windows
+# OR
+source venv/bin/activate     # On Mac/Linux
+
+pip install -r requirements.txt
+python app.py
+
+
+Your backend will run at:
+👉 http://127.0.0.1:5000
+
+💻 Frontend (React)
+cd frontend
+npm install
+npm start
+
+
+The frontend will run at:
+👉 http://localhost:3000
+
+Make sure both the backend and frontend are running together.
+
+🧾 Example API Test (via Postman or curl)
+
+POST http://127.0.0.1:5000/predict
+
+{
+  "headline": "NASA announces successful launch of the James Webb Space Telescope."
+}
+
+
+✅ Example Response:
+
+{
+  "headline": "NASA announces successful launch of the James Webb Space Telescope.",
+  "prediction": "Real",
+  "confidence": 0.982
+}
+
+🧩 Technologies Used
+
+Python 3.10+
+
+Flask
+
+Transformers (Hugging Face)
+
+PyTorch
+
+React.js
+
+Pandas, scikit-learn
+
+LIME (optional for explainability)
+
+🔮 Future Work
+
+Integrate Explainable AI (XAI) visualizations (e.g., LIME, SHAP)
+
+Add Multilingual model support (for Hindi, Spanish, etc.)
+
+Deploy on AWS / Hugging Face Spaces / Render / Vercel
+
+Expand dataset to include social media news
+
+👩‍💻 Author
+
+Sakshi Jain [@its-sakshi]
+🎓 Built with ❤️ using Python, Transformers, and React.
