@@ -1,0 +1,9 @@
+flask
+flask_cors
+torch
+transformers
+pandas
+scikit-learn
+lime
+joblib
+numpy
