@@ -25,6 +25,15 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# Ignore large or local-only files
+backend/fake_news_model_transformer/
+backend/vectorizer_transformer/
+backend/data/
+*.zip
+*.csv
+*.safetensors
+*.bin
+
 # # ===========================================
 # # 🧠 Python / Flask Backend
 # # ===========================================
