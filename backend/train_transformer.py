@@ -7,19 +7,18 @@ import warnings
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 
 # 1. Load Kaggle dataset
-# fake_df = pd.read_csv("data/Fake.csv")
-# real_df = pd.read_csv("data/True.csv")
-fake_df = pd.read_csv("data/Fake.csv", low_memory=False)
-real_df = pd.read_csv("data/True.csv", low_memory=False)
+
+fake_df = pd.read_csv("_local_backup/Fake.csv", low_memory=False)
+true_df = pd.read_csv("_local_backup/True.csv", low_memory=False)
 
 fake_df["label"] = 0
-real_df["label"] = 1
+true_df["label"] = 1
 min_len = min(len(fake_df), len(true_df))
 fake_df = fake_df.sample(min_len)
 true_df = true_df.sample(min_len)
 
 df = pd.concat([fake_df, true_df]).sample(frac=1).reset_index(drop=True)
-df = pd.concat([fake_df, real_df]).sample(frac=1, random_state=42).reset_index(drop=True)
+df = pd.concat([fake_df, true_df]).sample(frac=1, random_state=42).reset_index(drop=True)
 texts = df["text"].tolist()
 labels = df["label"].tolist()
 
@@ -55,21 +54,23 @@ training_args = TrainingArguments(
     output_dir="./results",
     per_device_train_batch_size=8,
     per_device_eval_batch_size=8,
-    num_train_epochs=5,
-    evaluation_strategy="epoch",
-    save_strategy="epoch",
+    num_train_epochs=2,
+    eval_strategy="steps",
+    save_strategy="steps",  # ✅ match eval_strategy
+    logging_dir="./logs",
+    logging_steps=100,
     learning_rate=2e-5,
     load_best_model_at_end=True,
-    weight_decay=0.01,
-    logging_dir="./logs"
+    report_to="none"
 )
 
 
 trainer = Trainer(
     model=model,
     args=training_args,
-    train_dataset=train_dataset,
-    eval_dataset=val_dataset,
+   train_dataset=train_dataset,
+   eval_dataset=val_dataset,
+   processing_class=tokenizer,
 )
 
 trainer.train()

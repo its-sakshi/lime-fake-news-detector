@@ -9,7 +9,7 @@ CORS(app)  # Allow frontend access
 
 # ✅ Local paths to your trained model and tokenizer
 base_dir = os.path.dirname(os.path.abspath(__file__))
-model_path = os.path.join(base_dir, "fake_news_model_transformer")
+model_path = os.path.join(base_dir, "distilbert-base-uncased")
 tokenizer_path = os.path.join(base_dir, "vectorizer_transformer")
 
 # Normalize paths for Windows
