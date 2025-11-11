@@ -1,128 +1,86 @@
-# Python
+# ===============================
+# 🌐 FRONTEND (Next.js / React)
+# ===============================
+
+# Node modules
+frontend/node_modules/
+node_modules/
+
+# Build output
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/dist/
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# Environment variables
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Misc
+frontend/.DS_Store
+
+
+# ===============================
+# 🧠 BACKEND (Python / Flask)
+# ===============================
+
+# Python virtual environment
+backend/venv/
+venv/
+
+# Model and tokenizer directories (large files)
+backend/fake_news_model_transformer/
+backend/vectorizer_transformer/
+
+# Datasets and large CSVs
+backend/data/
+*.csv
+*.zip
+
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-venv/
-.env
+*.log
 
-# Node
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Environment variables
+backend/.env
 
-# Model files (handled by Git LFS or manual)
-*.safetensors
-*.bin
-*.h5
+# Temporary and cache files
+*.tmp
+*.bak
+*.swp
+*.swo
+*.sav
 
-# VSCode
+# IDE / OS specific
 .vscode/
-*.code-workspace
-
-# OS files
+.idea/
 .DS_Store
 Thumbs.db
 
-# Ignore large or local-only files
-backend/fake_news_model_transformer/
-backend/vectorizer_transformer/
-backend/data/
-*.zip
-*.csv
-*.safetensors
-*.bin
+# ===============================
+# 🧩 GIT / LFS
+# ===============================
 
-# # ===========================================
-# # 🧠 Python / Flask Backend
-# # ===========================================
-# # Virtual environment
-# venv/
-# .env
-# *.env
+# Ignore any local LFS cache or lock files
+*.lock
+*.lfsconfig
 
-# # Python cache & build files
-# __pycache__/
-# *.pyc
-# *.pyo
-# *.pyd
-# *.log
-# *.sqlite3
-# *.db
+# ===============================
+# 🧪 OUTPUT / RESULTS
+# ===============================
 
-# # IDE / Editor files
-# .vscode/
-# .idea/
-# *.swp
-# .DS_Store
-
-# # Flask specific
-# instance/
-# *.pid
-
-# # ===========================================
-# # ⚙️ Node / React / Next.js Frontend
-# # ===========================================
-# node_modules/
-# npm-debug.log*
-# yarn-debug.log*
-# yarn-error.log*
-# .pnp/
-# .pnp.js
-
-# # Next.js build output
-# .next/
-# out/
-# build/
-
-# # Environment files
-# frontend/.env
-# frontend/.env.local
-# frontend/.env.development.local
-# frontend/.env.production.local
-# frontend/.env.test.local
-
-# # ===========================================
-# # 🧩 Model & Data Files (Large Files)
-# # ===========================================
-# *.zip
-# *.tar
-# *.gz
-# *.rar
-# *.7z
-
-# # Model weights
-# *.bin
-# *.h5
-# *.pt
-# *.safetensors
-# *.ckpt
-
-# # Dataset files
-# *.csv
-# *.jsonl
-# *.tsv
-# *.xlsx
-# *.parquet
-
-# # Hugging Face cache
-# ~/.cache/huggingface/
-# huggingface/
-# cache/
-
-# # ===========================================
-# # 🧰 Logs & Reports
-# # ===========================================
-# logs/
-# *.log
-# *.out
-# *.err
-# *.txt
-
-# # ===========================================
-# # 🚀 Git / LFS / Other
-# # ===========================================
-# .gitignore
-# .gitattributes
-# *.lock
+results/
+logs/
+wandb/
